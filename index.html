@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AETHORIA — Rise of Legends</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700;900&family=Crimson+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+cursor:none;
+}
+
+body{
+background:#090807;
+font-family:'Crimson Pro',serif;
+color:#f5e6c8;
+overflow-x:hidden;
+}
+
+.font-display{
+font-family:'Cinzel Decorative',serif;
+}
+
+.font-heading{
+font-family:'Cinzel',serif;
+}
+
+#cursor{
+width:18px;
+height:18px;
+border:2px solid #d4a54a;
+position:fixed;
+pointer-events:none;
+z-index:99999;
+transform:translate(-50%,-50%) rotate(45deg);
+transition:.08s;
+}
+
+#cursor-dot{
+width:4px;
+height:4px;
+background:#f0c96e;
+border-radius:100%;
+position:fixed;
+pointer-events:none;
+z-index:99999;
+transform:translate(-50%,-50%);
+}
+
+.loading{
+position:fixed;
+inset:0;
+background:#090807;
+z-index:999999;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+transition:1s;
+}
+
+.loader{
+width:120px;
+height:120px;
+border-radius:100%;
+border:4px solid rgba(212,165,74,.15);
+border-top:4px solid #d4a54a;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+100%{
+transform:rotate(360deg);
+}
+}
+
+.hero{
+background:
+linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.88)),
+url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600&q=80');
+background-size:cover;
+background-position:center;
+}
+
+.glow{
+text-shadow:
+0 0 10px rgba(212,165,74,.9),
+0 0 30px rgba(212,165,74,.5),
+0 0 60px rgba(212,165,74,.25);
+}
+
+.glass{
+background:rgba(20,17,14,.65);
+backdrop-filter:blur(12px);
+border:1px solid rgba(212,165,74,.15);
+}
+
+.btn-gold{
+background:linear-gradient(135deg,#d4a54a,#f0c96e);
+color:#111;
+font-weight:800;
+transition:.4s;
+}
+
+.btn-gold:hover{
+transform:translateY(-4px);
+box-shadow:
+0 0 25px rgba(212,165,74,.5),
+0 0 60px rgba(212,165,74,.2);
+}
+
+.card{
+transition:.5s;
+overflow:hidden;
+position:relative;
+}
+
+.card:hover{
+transform:translateY(-12px);
+box-shadow:
+0 0 25px rgba(212,165,74,.2),
+0 0 70px rgba(212,165,74,.12);
+}
+
+.card img{
+transition:1s;
+}
+
+.card:hover img{
+transform:scale(1.1);
+}
+
+.reveal{
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+.team-card{
+transition:.5s;
+}
+
+.team-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px rgba(212,165,74,.2);
+}
+
+.ember{
+position:absolute;
+bottom:-20px;
+border-radius:100%;
+pointer-events:none;
+animation:ember linear forwards;
+}
+
+@keyframes ember{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-1000px);
+opacity:0;
+}
+}
+
+input,textarea{
+background:#13110e;
+border:1px solid rgba(212,165,74,.15);
+outline:none;
+transition:.3s;
+}
+
+input:focus,textarea:focus{
+border-color:#d4a54a;
+box-shadow:0 0 10px rgba(212,165,74,.25);
+}
+
+iframe{
+border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="loading" id="loading">
+<div class="loader"></div>
+
+<h1 class="font-display text-5xl text-yellow-300 mt-8 glow">
+AETHORIA
+</h1>
+
+<p class="tracking-[6px] uppercase text-xs mt-4 text-yellow-700">
+Loading Realm...
+</p>
+</div>
+
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<div id="embers"></div>
+
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+
+<div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 border border-yellow-700 flex items-center justify-center text-xl">
+⚔️
+</div>
+
+<h1 class="font-display text-2xl md:text-3xl text-yellow-300 glow">
+AETHORIA
+</h1>
+</div>
+
+<div class="hidden md:flex gap-8 uppercase text-xs tracking-[4px] font-heading">
+
+<a href="#home" class="hover:text-yellow-300 transition">
+Home
+</a>
+
+<a href="#classes" class="hover:text-yellow-300 transition">
+Classes
+</a>
+
+<a href="#world" class="hover:text-yellow-300 transition">
+World
+</a>
+
+<a href="#trailer" class="hover:text-yellow-300 transition">
+Trailer
+</a>
+
+<a href="#team" class="hover:text-yellow-300 transition">
+Team
+</a>
+
+<a href="#contact" class="hover:text-yellow-300 transition">
+Contact
+</a>
+
+</div>
+
+<button class="btn-gold px-6 py-3 rounded-sm hidden md:block">
+Play Now
+</button>
+
+</div>
+
+</nav>
+
+<section id="home" class="hero min-h-screen flex items-center justify-center relative overflow-hidden">
+
+<div class="text-center relative z-10 px-6 max-w-5xl">
+
+<p class="uppercase tracking-[8px] text-yellow-600 mb-6 reveal">
+Rise of Legends
+</p>
+
+<h1 class="font-display text-6xl md:text-8xl lg:text-9xl text-yellow-300 glow reveal">
+AETHORIA
+</h1>
+
+<p class="max-w-3xl mx-auto mt-8 text-lg md:text-2xl text-gray-300 leading-relaxed reveal">
+Masuki dunia peperangan kuno, naga legendaris, sihir terlarang,
+dan petualangan epik yang akan menentukan takdirmu.
+</p>
+
+<div class="flex flex-wrap justify-center gap-5 mt-12 reveal">
+
+<button class="btn-gold px-10 py-5 rounded-sm uppercase tracking-[4px]">
+⚔ Enter Realm
+</button>
+
+<a href="#trailer">
+<button class="glass px-10 py-5 rounded-sm uppercase tracking-[4px] hover:bg-yellow-300 hover:text-black transition">
+🎬 Trailer
+</button>
+</a>
+
+</div>
+
+<div class="grid grid-cols-3 gap-8 mt-20 max-w-xl mx-auto reveal">
+
+<div>
+<h1 class="counter text-5xl font-bold text-yellow-300" data-target="500">
+0
+</h1>
+<p class="uppercase tracking-[3px] text-xs mt-3 text-gray-400">
+Players
+</p>
+</div>
+
+<div>
+<h1 class="counter text-5xl font-bold text-yellow-300" data-target="200">
+0
+</h1>
+<p class="uppercase tracking-[3px] text-xs mt-3 text-gray-400">
+Dungeon
+</p>
+</div>
+
+<div>
+<h1 class="counter text-5xl font-bold text-yellow-300" data-target="50">
+0
+</h1>
+<p class="uppercase tracking-[3px] text-xs mt-3 text-gray-400">
+Kingdom
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="classes" class="py-32 bg-[#0f0d0a]">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center mb-20 reveal">
+
+<p class="uppercase tracking-[6px] text-yellow-600 mb-5">
+Choose Your Class
+</p>
+
+<h1 class="font-display text-5xl md:text-7xl text-yellow-300 glow">
+Character Classes
+</h1>
+
+</div>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+<div class="glass card rounded-xl reveal">
+
+<img src="image.png"
+class="w-full h-72 object-cover">
+
+<div class="p-6">
+
+<h2 class="text-3xl font-heading text-yellow-300 mb-3">
+Warrior
+</h2>
+
+<p class="text-gray-400 mb-6">
+Ksatria dengan armor berat dan serangan brutal.
+</p>
+
+<button class="btn-gold w-full py-3 rounded-sm">
+Select Class
+</button>
+
+</div>
+
+</div>
+
+<div class="glass card rounded-xl reveal">
+
+<img src="image copy.png"
+class="w-full h-72 object-cover">
+
+<div class="p-6">
+
+<h2 class="text-3xl font-heading text-purple-300 mb-3">
+Mage
+</h2>
+
+<p class="text-gray-400 mb-6">
+Pengguna sihir kuno penghancur kerajaan.
+</p>
+
+<button class="btn-gold w-full py-3 rounded-sm">
+Select Class
+</button>
+
+</div>
+
+</div>
+
+<div class="glass card rounded-xl reveal">
+
+<img src="images.jpg"
+class="w-full h-72 object-cover">
+
+<div class="p-6">
+
+<h2 class="text-3xl font-heading text-green-300 mb-3">
+Ranger
+</h2>
+
+<p class="text-gray-400 mb-6">
+Pemanah bayangan dengan akurasi sempurna.
+</p>
+
+<button class="btn-gold w-full py-3 rounded-sm">
+Select Class
+</button>
+
+</div>
+
+</div>
+
+<div class="glass card rounded-xl reveal">
+
+<img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=500&q=80"
+class="w-full h-72 object-cover">
+
+<div class="p-6">
+
+<h2 class="text-3xl font-heading text-blue-300 mb-3">
+Paladin
+</h2>
+
+<p class="text-gray-400 mb-6">
+Pelindung suci dengan kekuatan cahaya.
+</p>
+
+<button class="btn-gold w-full py-3 rounded-sm">
+Select Class
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="trailer" class="py-32 bg-[#090807]">
+
+<div class="max-w-6xl mx-auto px-6">
+
+<div class="text-center mb-20 reveal">
+
+<p class="uppercase tracking-[6px] text-yellow-600 mb-5">
+Official Trailer
+</p>
+
+<h1 class="font-display text-5xl md:text-7xl text-yellow-300 glow">
+Watch The Trailer
+</h1>
+
+<p class="text-gray-400 mt-8 max-w-3xl mx-auto text-lg">
+Saksikan dunia Aethoria yang dipenuhi naga, peperangan epik,
+dan sihir legendaris dalam trailer resmi berikut.
+</p>
+
+</div>
+
+<div class="glass rounded-2xl overflow-hidden reveal shadow-2xl">
+
+<div class="aspect-video w-full">
+
+<iframe
+class="w-full h-full"
+src="https://www.youtube.com/embed/mm6w2ufD6ME"
+title="AETHORIA Trailer"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="world" class="py-32">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center mb-20 reveal">
+
+<p class="uppercase tracking-[6px] text-yellow-600 mb-5">
+Explore Realm
+</p>
+
+<h1 class="font-display text-5xl md:text-7xl text-yellow-300 glow">
+World of Aethoria
+</h1>
+
+</div>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="card rounded-xl overflow-hidden reveal relative">
+<img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=700&q=80"
+class="w-full h-[500px] object-cover">
+
+<div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+
+<div class="absolute bottom-8 left-8">
+<h2 class="text-4xl font-heading text-yellow-300">
+Silverwood
+</h2>
+
+<p class="text-gray-300 mt-2">
+Hutan elf misterius penuh rahasia.
+</p>
+</div>
+</div>
+
+<div class="card rounded-xl overflow-hidden reveal relative">
+<img src="kastil.jpg"
+class="w-full h-[500px] object-cover">
+
+<div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+
+<div class="absolute bottom-8 left-8">
+<h2 class="text-4xl font-heading text-yellow-300">
+Shadowmere
+</h2>
+
+<p class="text-gray-300 mt-2">
+Kastil kegelapan paling mematikan.
+</p>
+</div>
+</div>
+
+<div class="card rounded-xl overflow-hidden reveal relative">
+<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80"
+class="w-full h-[500px] object-cover">
+
+<div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+
+<div class="absolute bottom-8 left-8">
+<h2 class="text-4xl font-heading text-yellow-300">
+Dragonspine
+</h2>
+
+<p class="text-gray-300 mt-2">
+Pegunungan naga legendaris.
+</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="team" class="py-32 bg-[#0f0d0a]">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center mb-20 reveal">
+
+<p class="uppercase tracking-[6px] text-yellow-600 mb-5">
+Meet The Legends
+</p>
+
+<h1 class="font-display text-5xl md:text-7xl text-yellow-300 glow">
+Our Team
+</h1>
+
+</div>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+<div class="glass p-6 rounded-xl text-center team-card reveal">
+
+<img src="https://randomuser.me/api/portraits/men/32.jpg"
+class="w-32 h-32 rounded-full mx-auto border-4 border-yellow-700 object-cover mb-5">
+
+<h2 class="text-2xl font-heading text-yellow-300">
+Afdan Saputra
+</h2>
+
+<p class="text-yellow-700 uppercase tracking-[3px] text-xs mt-2">
+Founder
+</p>
+
+<p class="text-gray-400 mt-4">
+Pemimpin utama proyek Aethoria.
+</p>
+
+</div>
+
+<div class="glass p-6 rounded-xl text-center team-card reveal">
+
+<img src="https://randomuser.me/api/portraits/women/44.jpg"
+class="w-32 h-32 rounded-full mx-auto border-4 border-yellow-700 object-cover mb-5">
+
+<h2 class="text-2xl font-heading text-yellow-300">
+Lyra Quinn
+</h2>
+
+<p class="text-yellow-700 uppercase tracking-[3px] text-xs mt-2">
+Game Designer
+</p>
+
+<p class="text-gray-400 mt-4">
+Perancang dunia dan karakter Aethoria.
+</p>
+
+</div>
+
+<div class="glass p-6 rounded-xl text-center team-card reveal">
+
+<img src="https://randomuser.me/api/portraits/men/76.jpg"
+class="w-32 h-32 rounded-full mx-auto border-4 border-yellow-700 object-cover mb-5">
+
+<h2 class="text-2xl font-heading text-yellow-300">
+Thorin Vale
+</h2>
+
+<p class="text-yellow-700 uppercase tracking-[3px] text-xs mt-2">
+Lead Developer
+</p>
+
+<p class="text-gray-400 mt-4">
+Pengembang sistem utama game.
+</p>
+
+</div>
+
+<div class="glass p-6 rounded-xl text-center team-card reveal">
+
+<img src="https://randomuser.me/api/portraits/women/68.jpg"
+class="w-32 h-32 rounded-full mx-auto border-4 border-yellow-700 object-cover mb-5">
+
+<h2 class="text-2xl font-heading text-yellow-300">
+Sylvia Moon
+</h2>
+
+<p class="text-yellow-700 uppercase tracking-[3px] text-xs mt-2">
+Art Director
+</p>
+
+<p class="text-gray-400 mt-4">
+Pembuat visual fantasy Aethoria.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="py-32">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="grid lg:grid-cols-2 gap-16">
+
+<div class="reveal">
+
+<p class="uppercase tracking-[6px] text-yellow-600 mb-5">
+Contact Us
+</p>
+
+<h1 class="font-display text-5xl md:text-6xl text-yellow-300 glow mb-8">
+Begin Your Journey
+</h1>
+
+<p class="text-gray-400 text-lg leading-relaxed mb-10">
+Bergabung bersama ribuan pemain dan jadilah legenda berikutnya di dunia Aethoria.
+</p>
+
+<div class="space-y-5">
+
+<div class="glass p-5 rounded-lg">
+📍 Yogyakarta, Indonesia
+</div>
+
+<div class="glass p-5 rounded-lg">
+📧 support@aethoria.com
+</div>
+
+<div class="glass p-5 rounded-lg">
+📞 +62 812-3456-7890
+</div>
+
+<div class="glass p-5 rounded-lg">
+🎮 Discord.gg/aethoria
+</div>
+
+</div>
+
+</div>
+
+<div class="glass p-8 rounded-xl reveal">
+
+<form id="contactForm" class="space-y-5">
+
+<input type="text" placeholder="Nama" class="w-full p-4 rounded-lg">
+
+<input type="email" placeholder="Email" class="w-full p-4 rounded-lg">
+
+<textarea rows="5" placeholder="Pesan..." class="w-full p-4 rounded-lg"></textarea>
+
+<button class="btn-gold w-full py-4 rounded-lg uppercase tracking-[4px]">
+⚔ Send Message
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<div class="border-t border-yellow-900 mt-20 pt-10 text-center text-gray-500 uppercase tracking-[4px] text-xs">
+© 2025 AETHORIA — Rise of Legends
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+const cursor=document.getElementById('cursor');
+const dot=document.getElementById('cursor-dot');
+
+document.addEventListener('mousemove',(e)=>{
+cursor.style.left=e.clientX+'px';
+cursor.style.top=e.clientY+'px';
+
+dot.style.left=e.clientX+'px';
+dot.style.top=e.clientY+'px';
+});
+
+window.addEventListener('load',()=>{
+
+setTimeout(()=>{
+document.getElementById('loading').style.opacity='0';
+document.getElementById('loading').style.pointerEvents='none';
+},1800);
+
+});
+
+const reveal=document.querySelectorAll('.reveal');
+
+function showReveal(){
+
+reveal.forEach((el)=>{
+
+const top=el.getBoundingClientRect().top;
+
+if(top < window.innerHeight - 100){
+el.classList.add('active');
+}
+
+});
+
+}
+
+window.addEventListener('scroll',showReveal);
+showReveal();
+
+const counters=document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+
+const update=()=>{
+
+const target=+counter.dataset.target;
+
+const c=+counter.innerText;
+
+const inc=target/100;
+
+if(c<target){
+
+counter.innerText=Math.ceil(c+inc);
+
+setTimeout(update,20);
+
+}else{
+
+counter.innerText=target+"K+";
+
+}
+
+}
+
+update();
+
+});
+
+document.getElementById('contactForm').addEventListener('submit',(e)=>{
+
+e.preventDefault();
+
+alert('⚔️ Pesan berhasil dikirim!');
+
+});
+
+const emberContainer=document.getElementById('embers');
+
+function createEmber(){
+
+const ember=document.createElement('div');
+
+ember.classList.add('ember');
+
+const size=Math.random()*6+2;
+
+ember.style.width=size+'px';
+ember.style.height=size+'px';
+
+ember.style.left=Math.random()*100+'%';
+
+ember.style.background=
+['#d4a54a','#ff7b00','#ffb347','#ff3c00']
+[Math.floor(Math.random()*4)];
+
+ember.style.animationDuration=
+(Math.random()*5+4)+'s';
+
+ember.style.opacity=Math.random();
+
+emberContainer.appendChild(ember);
+
+setTimeout(()=>{
+ember.remove();
+},9000);
+
+}
+
+setInterval(createEmber,120);
+
+</script>
+
+</body>
+</html>
